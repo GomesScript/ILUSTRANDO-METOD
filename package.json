@@ -1,0 +1,29 @@
+{
+  "name": "painel-reels",
+  "version": "1.0.0",
+  "description": "Painel web para gerenciar uma conta do Instagram e publicar Reels automaticamente",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GomesScript/ILUSTRANDO-METOD.git"
+  },
+  "bugs": {
+    "url": "https://github.com/GomesScript/ILUSTRANDO-METOD/issues"
+  },
+  "homepage": "https://github.com/GomesScript/ILUSTRANDO-METOD#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "multer": "^2.5.0"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.5"
+  }
+}

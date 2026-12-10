@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Painel de Reels</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Painel de Reels</h1>
+    <div id="account" class="account">Carregando conta…</div>
+  </header>
+  <div id="dry-banner" class="banner" hidden>
+    Modo simulação: as postagens são simuladas. Configure <code>IG_USER_ID</code> e <code>IG_ACCESS_TOKEN</code> no <code>.env</code> para postar de verdade.
+  </div>
+
+  <main>
+    <section class="card">
+      <h2>Novo Reel</h2>
+      <form id="new-post">
+        <label class="drop" id="drop">
+          <input type="file" name="video" accept="video/mp4,video/quicktime" required />
+          <video id="preview" muted playsinline hidden></video>
+          <span id="drop-text">Clique ou arraste um vídeo (MP4/MOV, 9:16)</span>
+        </label>
+        <label>Legenda
+          <textarea name="caption" rows="5" maxlength="2200" placeholder="Escreva a legenda e as hashtags…"></textarea>
+          <small><span id="cap-count">0</span>/2200</small>
+        </label>
+        <label>Quando publicar
+          <input type="datetime-local" name="scheduledAt" />
+          <small>Deixe vazio para publicar agora.</small>
+        </label>
+        <label class="inline"><input type="checkbox" name="shareToFeed" checked /> Mostrar também no feed</label>
+        <button type="submit" id="submit">Agendar</button>
+        <p id="form-msg" class="msg"></p>
+      </form>
+    </section>
+
+    <section class="card wide">
+      <div class="row">
+        <h2>Fila de postagens</h2>
+        <div class="filters" id="filters">
+          <button data-f="all" class="active">Todos</button>
+          <button data-f="scheduled">Agendados</button>
+          <button data-f="published">Publicados</button>
+          <button data-f="failed">Com erro</button>
+        </div>
+      </div>
+      <ul id="posts" class="posts"></ul>
+    </section>
+
+    <section class="card wide">
+      <h2>Publicações recentes no Instagram</h2>
+      <div id="media" class="media-grid"></div>
+    </section>
+  </main>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
